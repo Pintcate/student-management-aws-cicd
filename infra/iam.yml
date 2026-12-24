@@ -15,7 +15,7 @@ Resources:
         Statement:
           - Effect: Allow
             Principal:
-              Service: [https://amazonaws.com]
+              Service: [!Sub "application-autoscaling.${AWS::URLSuffix}"]
             Action: ['sts:AssumeRole']
       Path: /
       Policies:
@@ -39,7 +39,7 @@ Resources:
         Statement:
           - Effect: Allow
             Principal:
-              Service: [https://amazonaws.com]
+              Service: [!Sub "ecs.${AWS::URLSuffix}"]
             Action: ['sts:AssumeRole']
       Path: /
       Policies:
@@ -70,7 +70,7 @@ Resources:
         Statement:
           - Effect: Allow
             Principal:
-              Service: [https://amazonaws.com]
+              Service: [!Sub "ecs-tasks.${AWS::URLSuffix}"]
             Action: ['sts:AssumeRole']
       Path: /
       Policies:
